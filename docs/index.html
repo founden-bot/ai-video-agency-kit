@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Agency &amp; API Campaign Cost Estimator (43 Models): GenMagic</title>
+  <meta name="description" content="Calculate real pay-per-result AI video production costs across 43 live models (Seedance 2.6, Kling 4.5, Meta Muse Video 2, Veo 3.1, Wan 3.0, HappyWan), compare against monthly retainers, and export runnable Batch API payloads." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --card: #ffffff;
+      --border: #e4e7ec;
+      --ink: #111827;
+      --muted: #4b5563;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 15px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .preset-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      font: inherit;
+      color: var(--ink);
+    }
+    .preset-btn:hover { border-color: var(--primary); }
+    .preset-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .preset-title { font-weight: 600; font-size: 14px; display: block; margin-bottom: 4px; }
+    .preset-desc { font-size: 12px; color: var(--muted); display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    input[type="number"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .big-price {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .compare-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .code-section { margin-top: 24px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    pre {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 24px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface); font-weight: 600; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Open-Source Commercial Production Workbench</span>
+      <h1>AI Video Agency &amp; API Campaign Cost Estimator</h1>
+      <p class="sub">
+        Size real commercial video campaigns across 43 live AI video models (Seedance 2.6, Meta Muse Video 2, Kling 4.5, Veo 3.1, Wan 3.0, HappyWan, FLUX Video Upscale V2), compare one-time pay-per-result packs vs Studio &amp; Agency plans, and export a spend-capped Batch API payload.
+      </p>
+      <div class="live-pill" id="catalogStatus">Loading live catalog from genmagic.co/api/v1/models...</div>
+    </header>
+
+    <div class="presets" id="presets">
+      <button class="preset-btn active" data-preset="ecom">
+        <span class="preset-title">E-commerce 20-SKU Product Reels</span>
+        <span class="preset-desc">20 clips x 5s + 20 packshots + cutouts</span>
+      </button>
+      <button class="preset-btn" data-preset="ugc">
+        <span class="preset-title">Agency 16 UGC Video Ads (9:16)</span>
+        <span class="preset-desc">16 clips x 6s + voiceover + 4 tracks</span>
+      </button>
+      <button class="preset-btn" data-preset="series">
+        <span class="preset-title">30-Scene Brand Film / Series</span>
+        <span class="preset-desc">30 clips x 8s + character sheets + audio</span>
+      </button>
+      <button class="preset-btn" data-preset="saas">
+        <span class="preset-title">SaaS Batch API (100 Clips / Run)</span>
+        <span class="preset-desc">100 clips x 5s via POST /api/v1/batches</span>
+      </button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Configure your deliverables</h2>
+        <div class="field">
+          <label for="modelSelect">Video model (live catalog rates)</label>
+          <select id="modelSelect"></select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="clipCount">Video clips</label>
+            <input id="clipCount" type="number" min="1" max="500" value="20" />
+          </div>
+          <div class="field">
+            <label for="clipSeconds">Seconds per clip</label>
+            <input id="clipSeconds" type="number" min="3" max="45" value="5" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="resolutionSelect">Resolution</label>
+            <select id="resolutionSelect">
+              <option value="720p">720p</option>
+              <option value="1080p">1080p</option>
+              <option value="480p">480p</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="imageCount">Supporting images / packshots ($0.058 ea)</label>
+            <input id="imageCount" type="number" min="0" max="2000" value="20" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="voiceMinutes">Voiceover minutes ($0.0059/min)</label>
+            <input id="voiceMinutes" type="number" min="0" max="500" value="4" />
+          </div>
+          <div class="field">
+            <label for="musicTracks">Original music tracks ($0.15/song)</label>
+            <input id="musicTracks" type="number" min="0" max="100" value="2" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="campaignPrompt">Sample commercial prompt (injected into Batch payload)</label>
+          <textarea id="campaignPrompt" rows="2">Slow macro push-in on a ceramic espresso mug steaming on warm travertine stone, crisp morning studio key light, commercial product film.</textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Exact pay-per-result estimate</h2>
+        <div class="metric-box">
+          <div class="muted">Estimated campaign spend (failed renders cost $0)</div>
+          <div class="big-price" id="totalCost">$0.00</div>
+          <div class="muted" id="costBreakdown">Calculating...</div>
+        </div>
+
+        <div class="metric-box">
+          <div class="muted" style="font-weight:600;color:#111827;margin-bottom:4px;">Recommended GenMagic funding option</div>
+          <div id="recommendedOption" style="font-size:14px;font-weight:600;color:#2563eb;"></div>
+          <ul class="compare-list" id="fundingOptions"></ul>
+        </div>
+
+        <div class="cta-stack">
+          <a class="btn btn-primary" id="ctaPricing" href="https://genmagic.co/pricing?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30" target="_blank" rel="noopener">
+            Buy pay-per-result credit pack (from $5) or Studio/Agency plan
+          </a>
+          <a class="btn btn-secondary" id="ctaTemplates" href="https://genmagic.co/commercial-templates?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30" target="_blank" rel="noopener">
+            Open zero-signup commercial templates &amp; Stripe checkout
+          </a>
+          <a class="btn btn-secondary" id="ctaAgencies" href="https://genmagic.co/agencies?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30" target="_blank" rel="noopener">
+            Multi-client agency workspace &amp; unbranded handover
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card code-section">
+      <h2>3. Copy-ready spend-capped Batch API payload (dry-run enabled by default)</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="curl">cURL</button>
+        <button class="tab" data-tab="python">Python (OpenAI / GenMagic)</button>
+        <button class="tab" data-tab="ts">TypeScript / Remotion</button>
+      </div>
+      <pre id="codeBlock"></pre>
+    </div>
+
+    <div class="card table-wrap">
+      <h2>Live commercial video model rates (auto-synced from /api/v1/models)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Model ID</th>
+            <th>Base Rate / sec</th>
+            <th>Est. Clip</th>
+            <th>Resolutions</th>
+            <th>Audio</th>
+          </tr>
+        </thead>
+        <tbody id="modelTableBody"></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div>
+        Built by <a href="https://genmagic.co/?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30" target="_blank" rel="noopener">GenMagic</a>.
+        All rates loaded live from <a href="https://genmagic.co/api/v1/models?category=video" target="_blank" rel="noopener">/api/v1/models?category=video</a>.
+      </div>
+      <div>
+        <a href="https://github.com/founden-bot/ai-video-agency-kit" target="_blank" rel="noopener">GitHub Repo</a> ·
+        <a href="https://genmagic.co/batch-video-api?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30" target="_blank" rel="noopener">Batch API Docs</a> ·
+        <a href="https://genmagic.co/developers?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30" target="_blank" rel="noopener">Get Free $0.50 API Key</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const FALLBACK_MODELS = [
+      { id: "meta/muse-video-2", name: "Meta: Muse Video 2", pricing: { usd_per_unit: 0.045, est_per_generation_usd: 0.225, video: { resolutions: ["720p"], audio_always: true, usd_per_second: { "720p": 0.045 } } } },
+      { id: "bytedance/seedance-2.6-flash", name: "ByteDance: Seedance 2.6 Flash", pricing: { usd_per_unit: 0.09897, est_per_generation_usd: 0.4949, video: { resolutions: ["720p", "1080p"], audio_supported: true, usd_per_second: { "720p": 0.09897, "1080p": 0.1989 } } } },
+      { id: "bytedance/seedance-2.6-flash-edit", name: "ByteDance: Seedance 2.6 Flash Edit", pricing: { usd_per_unit: 0.11793, est_per_generation_usd: 0.5897, video: { resolutions: ["720p"], audio_always: true, usd_per_second: { "720p": 0.11793 } } } },
+      { id: "google/veo-3.1-lite", name: "Google: Veo 3.1 Lite", pricing: { usd_per_unit: 0.075, est_per_generation_usd: 0.30, video: { resolutions: ["720p", "1080p"], audio_supported: true, usd_per_second: { "720p": 0.075, "1080p": 0.075 } } } },
+      { id: "kwaivgi/kling-v4.5-preview", name: "Kling: Kling 4.5 Preview", pricing: { usd_per_unit: 0.0672, est_per_generation_usd: 0.336, video: { resolutions: ["480p", "1080p"], audio_always: true, usd_per_second: { "480p": 0.0672, "1080p": 0.26865 } } } },
+      { id: "alibaba/wan-3.0", name: "Alibaba: Wan 3.0", pricing: { usd_per_unit: 0.045, est_per_generation_usd: 0.225, video: { resolutions: ["480p", "720p", "1080p"], audio_supported: true, usd_per_second: { "480p": 0.045, "720p": 0.09, "1080p": 0.135 } } } },
+      { id: "alibaba/happywan", name: "Alibaba: HappyWan", pricing: { usd_per_unit: 0.075, est_per_generation_usd: 0.375, video: { resolutions: ["480p", "720p", "1080p"], audio_supported: true, usd_per_second: { "480p": 0.075, "720p": 0.15, "1080p": 0.30 } } } },
+      { id: "bytedance/seedance-2.6", name: "ByteDance: Seedance 2.6", pricing: { usd_per_unit: 0.2463, est_per_generation_usd: 1.2315, video: { resolutions: ["720p", "1080p", "4K"], audio_supported: true, usd_per_second: { "720p": 0.2463, "1080p": 0.60645, "4K": 0.9855 } } } },
+      { id: "black-forest-labs/flux-video-upscale", name: "Black Forest Labs: FLUX Video Upscale V2", pricing: { usd_per_unit: 0.04838, est_per_generation_usd: 0.2419, video: { resolutions: ["1080p"], usd_per_second: { "1080p": 0.04838 } } } }
+    ];
+
+    const PRESETS = {
+      ecom: { model: "meta/muse-video-2", clips: 20, seconds: 5, res: "720p", images: 20, voice: 4, music: 2, prompt: "Slow macro push-in on a ceramic espresso mug steaming on warm travertine stone, crisp morning studio key light, commercial product film." },
+      ugc: { model: "bytedance/seedance-2.6-flash", clips: 16, seconds: 6, res: "720p", images: 16, voice: 6, music: 4, prompt: "Handheld 9:16 creator skincare review in sunlit bathroom, natural authentic reaction applying hydrating serum, crisp packaging label." },
+      series: { model: "alibaba/happywan", clips: 30, seconds: 8, res: "720p", images: 30, voice: 12, music: 5, prompt: "Consistent character workshop scene: watchmaker adjusting a brass chronometer under warm tungsten lamp, cinematic shallow depth of field." },
+      saas: { model: "google/veo-3.1-lite", clips: 100, seconds: 5, res: "720p", images: 50, voice: 20, music: 5, prompt: "Clean product showcase loop for SaaS merchant catalog item on neutral studio cyclorama, smooth orbital camera move." }
+    };
+
+    let models = FALLBACK_MODELS;
+    let activeTab = "curl";
+
+    function fmtUsd(v) { return "$" + Number(v || 0).toFixed(2); }
+
+    function getRate(model, res) {
+      const p = model.pricing || {};
+      const map = (p.video && p.video.usd_per_second) || {};
+      if (map[res] !== undefined) return Number(map[res]);
+      const keys = Object.keys(map);
+      if (keys.length) return Number(map[keys[0]]);
+      return Number(p.usd_per_unit || 0.075);
+    }
+
+    function populateModels() {
+      const sel = document.getElementById("modelSelect");
+      const cur = sel.value || "meta/muse-video-2";
+      sel.innerHTML = "";
+      models.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        const rate = Number((m.pricing && m.pricing.usd_per_unit) || 0);
+        opt.textContent = `${m.name} (${m.id}): from $${rate.toFixed(3)}/s`;
+        sel.appendChild(opt);
+      });
+      if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+      renderTable();
+      recalc();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("modelTableBody");
+      tbody.innerHTML = "";
+      models.slice(0, 18).forEach((m) => {
+        const p = m.pricing || {};
+        const v = p.video || {};
+        const tr = document.createElement("tr");
+        const audio = v.audio_always ? "Included" : v.audio_supported ? "Optional" : "Silent";
+        tr.innerHTML = `
+          <td><strong>${m.name}</strong></td>
+          <td><code>${m.id}</code></td>
+          <td>$${Number(p.usd_per_unit || 0).toFixed(4)}</td>
+          <td>$${Number(p.est_per_generation_usd || 0).toFixed(3)}</td>
+          <td>${(v.resolutions || ["default"]).join(", ")}</td>
+          <td>${audio}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function recalc() {
+      const modelId = document.getElementById("modelSelect").value;
+      const model = models.find((m) => m.id === modelId) || models[0];
+      const clips = Math.max(1, Number(document.getElementById("clipCount").value) || 1);
+      const seconds = Math.max(3, Number(document.getElementById("clipSeconds").value) || 5);
+      const res = document.getElementById("resolutionSelect").value;
+      const images = Math.max(0, Number(document.getElementById("imageCount").value) || 0);
+      const voice = Math.max(0, Number(document.getElementById("voiceMinutes").value) || 0);
+      const music = Math.max(0, Number(document.getElementById("musicTracks").value) || 0);
+      const prompt = document.getElementById("campaignPrompt").value.trim() || "Commercial product video shot";
+
+      const rate = getRate(model, res);
+      const videoCost = clips * seconds * rate;
+      const imageCost = images * 0.058;
+      const voiceCost = voice * 0.00585;
+      const musicCost = music * 0.15;
+      const total = videoCost + imageCost + voiceCost + musicCost;
+      const maxCents = Math.ceil(total * 100 * 1.1);
+
+      document.getElementById("totalCost").textContent = fmtUsd(total);
+      document.getElementById("costBreakdown").textContent =
+        `${clips} clips x ${seconds}s @ $${rate.toFixed(4)}/s (${fmtUsd(videoCost)}) + ${images} images (${fmtUsd(imageCost)}) + voice/music (${fmtUsd(voiceCost + musicCost)})`;
+
+      const needsBigBatch = clips > 12;
+      let rec = "";
+      if (total <= 25 && !needsBigBatch) {
+        rec = "$25 Pay-As-You-Go Pack ($27.50 credit w/ Holiday +10% bonus, valid 12 months, instant PDF VAT invoice)";
+      } else if (total <= 55) {
+        rec = "Studio Plan ($49/mo for $55 credit, or $490/yr annual): unlocks 100-item Batch API + extra credit";
+      } else if (total <= 167) {
+        rec = "Team & Agency Plan ($149/mo for $167 credit, or $1,490/yr annual): or $100/$150 one-time Team Pack (+20% bonus credit through Jan 1)";
+      } else {
+        rec = "$250 or $500 Agency Volume Pack (+20% Holiday bonus credit through Jan 1, valid 12 months) + Team & Agency Plan ($149/mo or $1,490/yr) for 100-item batches";
+      }
+      document.getElementById("recommendedOption").textContent = rec;
+
+      const options = [
+        ["One-time $25 pack (12-mo validity)", "$27.50 credit (+10% Holiday bonus)"],
+        ["One-time $100 Team pack (12-mo validity)", "$120.00 credit (+20% Holiday bonus)"],
+        ["Studio Plan (monthly / annual)", "$49/mo ($55 credit) · $490/yr (100-item Batch)"],
+        ["Team & Agency Plan (monthly / annual)", "$149/mo ($167 credit) · $1,490/yr (25 free seats)"]
+      ];
+      document.getElementById("fundingOptions").innerHTML = options
+        .map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`)
+        .join("");
+
+      const sampleCount = Math.min(clips, 3);
+      const items = Array.from({ length: sampleCount }, (_, i) => ({
+        prompt: `${prompt} (Commercial variant ${i + 1})`,
+        duration: seconds,
+        resolution: res
+      }));
+      const payload = {
+        type: "video",
+        model: model.id,
+        estimate_only: true,
+        max_total_cents: maxCents,
+        items
+      };
+
+      const codeEl = document.getElementById("codeBlock");
+      if (activeTab === "curl") {
+        codeEl.textContent = `curl -s https://genmagic.co/api/v1/batches \\
+  -H "Authorization: Bearer $GENMAGIC_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '${JSON.stringify(payload, null, 2)}'`;
+      } else if (activeTab === "python") {
+        codeEl.textContent = `import os, requests
+
+# 1. Dry-run price check ($0 charged), then flip estimate_only=False to render
+resp = requests.post(
+    "https://genmagic.co/api/v1/batches",
+    headers={"Authorization": f"Bearer {os.environ['GENMAGIC_API_KEY']}"},
+    json=${JSON.stringify(payload, null, 2).replace(/true/g, "True")},
+    timeout=30,
+)
+print(resp.json())`;
+      } else {
+        codeEl.textContent = `// npm install remotion-genmagic  (or use fetch against https://genmagic.co/api/v1/batches)
+const res = await fetch("https://genmagic.co/api/v1/batches", {
+  method: "POST",
+  headers: {
+    "Authorization": \`Bearer \${process.env.GENMAGIC_API_KEY}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(${JSON.stringify(payload, null, 2)}),
+});
+console.log(await res.json());`;
+      }
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        const sel = document.getElementById("modelSelect");
+        if ([...sel.options].some((o) => o.value === p.model)) sel.value = p.model;
+        document.getElementById("clipCount").value = p.clips;
+        document.getElementById("clipSeconds").value = p.seconds;
+        document.getElementById("resolutionSelect").value = p.res;
+        document.getElementById("imageCount").value = p.images;
+        document.getElementById("voiceMinutes").value = p.voice;
+        document.getElementById("musicTracks").value = p.music;
+        document.getElementById("campaignPrompt").value = p.prompt;
+        recalc();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        activeTab = t.dataset.tab;
+        recalc();
+      });
+    });
+
+    ["modelSelect", "clipCount", "clipSeconds", "resolutionSelect", "imageCount", "voiceMinutes", "musicTracks", "campaignPrompt"]
+      .forEach((id) => document.getElementById(id).addEventListener("input", recalc));
+
+    populateModels();
+    fetch("https://genmagic.co/api/v1/models?category=video")
+      .then((r) => r.json())
+      .then((d) => {
+        const list = d.data || d.models || (Array.isArray(d) ? d : []);
+        if (list.length) {
+          models = list;
+          document.getElementById("catalogStatus").textContent = `Live catalog synced: ${list.length} video models from genmagic.co/api/v1/models`;
+          populateModels();
+        }
+      })
+      .catch(() => {
+        document.getElementById("catalogStatus").textContent = `Using Dec 30 verified snapshot (${models.length} flagship models)`;
+      });
+  </script>
+</body>
+</html>
