@@ -56,4 +56,6 @@ Code: MIT. Pricing dataset (`datasets/`): CC BY 4.0.
 
 ## Automation Integrations
 
-- **Zapier (`v1.1.0`, live Dec 30)**: `Estimate Cost (Dry Run)` ($0), `Start Batch`, `Generate Finished Short`, and `Join Video Clips (Free)` at [zapier.com/apps/genmagic/integrations](https://zapier.com/apps/genmagic/integrations)
+- **Zapier (`v1.1.1`, live Dec 30)**: `Estimate Cost (Dry Run)` ($0), `Start Batch`, `Generate Finished Short`, and `Join Video Clips (Free)` at [zapier.com/apps/genmagic/integrations](https://zapier.com/apps/genmagic/integrations)
+- **Make (`15 modules`, live Dec 30)**: `Estimate cost` ($0), `Join video clips` ($0), `Create a batch`, and `Make a finished short` at [make.com/en/integrations/genmagic](https://www.make.com/en/integrations/genmagic)
+- **DEV.to Engineering Guide**: [How to Build a Spend-Capped AI Video Pipeline Across 43 Models](https://dev.to/genmagic/how-to-build-a-spend-capped-ai-video-pipeline-across-43-models-typescript-python-and-zapier-41dd)
