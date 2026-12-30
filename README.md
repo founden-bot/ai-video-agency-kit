@@ -53,3 +53,7 @@ python3 scripts/agency_batch_runner.py --model bytedance/seedance-2.6-flash --cl
 ## License
 
 Code: MIT. Pricing dataset (`datasets/`): CC BY 4.0.
+
+## Automation Integrations
+
+- **Zapier (`v1.1.0`, live Dec 30)**: `Estimate Cost (Dry Run)` ($0), `Start Batch`, `Generate Finished Short`, and `Join Video Clips (Free)` at [zapier.com/apps/genmagic/integrations](https://zapier.com/apps/genmagic/integrations)
