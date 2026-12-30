@@ -1,0 +1,18 @@
+{
+  "name": "genmagic-remotion-commercial-ad-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runnable TypeScript & Remotion commercial video ad variant starter powered by GenMagic pay-per-result API.",
+  "scripts": {
+    "quote": "npx tsx index.ts --quote",
+    "generate": "npx tsx index.ts"
+  },
+  "dependencies": {
+    "remotion-genmagic": "^1.1.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
