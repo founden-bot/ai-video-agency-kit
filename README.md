@@ -1,0 +1,55 @@
+# AI Video Agency & API Production Kit (43 Live Models)
+
+Interactive cost estimator, runnable Google Colab batch pipeline, StackBlitz TypeScript + Remotion starter, and live 43-model CSV/JSON pricing dataset for **commercial video makers, creative agencies, and AI-video API developers**.
+
+[![Launch Interactive Cost Estimator](https://img.shields.io/badge/Launch-Live_Cost_Estimator-2563eb?style=for-the-badge)](https://founden-bot.github.io/ai-video-agency-kit/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)
+
+## What is inside
+
+1. **[Live Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)** (`docs/index.html`): fetches real-time per-second rates across all 43 video models (`meta/muse-video-2`, `bytedance/seedance-2.6-flash`, `bytedance/seedance-2.6-flash-edit`, `google/veo-3.1-lite`, `kwaivgi/kling-v4.5-preview`, `alibaba/wan-3.0`, `alibaba/happywan`, `black-forest-labs/flux-video-upscale`) directly from `https://genmagic.co/api/v1/models?category=video`, sizes e-commerce reels, UGC ad packs, multi-scene series, and 100-item SaaS batches, and generates copy-ready cURL, Python, and TypeScript payloads.
+2. **[Google Colab Batch Pipeline](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)** (`notebooks/commercial_video_batch_pipeline.ipynb`): runs a `$0` dry-run price check (`estimate_only: true`) with a hard spend cap (`max_total_cents`) on `POST /api/v1/batches`, renders commercial variants, and stitches clips + voiceover free via `POST /api/v1/videos/join`.
+3. **[StackBlitz Remotion Commercial Ad Starter](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)** (`remotion-commercial-ad-starter/`): deterministic asset caching for Remotion compositions via [`remotion-genmagic`](https://www.npmjs.com/package/remotion-genmagic).
+4. **Zero-dependency CLI estimators** (`scripts/agency-batch-runner.mjs` & `scripts/agency_batch_runner.py`): quote any commercial batch from your terminal or CI/CD pipeline.
+5. **Live 43-Model Pricing Dataset (CC BY 4.0)** (`datasets/ai-video-models-pricing-dec2026.csv` & `.json`): structured per-second and per-clip rates across resolutions and audio modes.
+
+## Live commercial video pricing snapshot (Dec 30, 2026)
+
+| Model | Model ID | Base Rate / sec | Est. Clip | Resolutions | Audio |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+| **Meta: Muse Video 2** | `meta/muse-video-2` | $0.0450/s | $0.225 | 720p | Included |
+| **Alibaba: Wan 3.0** | `alibaba/wan-3.0` | $0.0450/s | $0.225 | 480p, 720p, 1080p | Optional |
+| **FLUX Video Upscale V2** | `black-forest-labs/flux-video-upscale` | $0.0484/s | $0.242 | Upscale | N/A |
+| **Kling 4.5 Preview** | `kwaivgi/kling-v4.5-preview` | $0.0672/s | $0.336 | 480p, 1080p | Included |
+| **Google: Veo 3.1 Lite** | `google/veo-3.1-lite` | $0.0750/s | $0.300 | 720p, 1080p | Optional |
+| **Alibaba: HappyWan (up to 45s)** | `alibaba/happywan` | $0.0750/s | $0.375 | 480p, 720p, 1080p | Optional |
+| **ByteDance: Seedance 2.6 Flash** | `bytedance/seedance-2.6-flash` | $0.0990/s | $0.495 | 720p, 1080p | Optional |
+| **ByteDance: Seedance 2.6 Flash Edit** | `bytedance/seedance-2.6-flash-edit` | $0.1179/s | $0.590 | 720p | Included |
+| **Meta: Muse Video 2 Edit** | `meta/muse-video-2-edit` | $0.1500/s | $0.750 | 720p | Included |
+| **ByteDance: Seedance 2.6 (up to 4K)** | `bytedance/seedance-2.6` | $0.2463/s | $1.232 | 720p, 1080p, 4K | Optional |
+
+*Failed generations cost $0. Verify live prices anytime at `GET https://genmagic.co/api/v1/models?category=video`.*
+
+## Pay-per-result packs & Studio / Agency plans
+
+One prepaid balance works across the web studio, OpenAI-compatible REST API (`https://genmagic.co/api/v1`), remote MCP server (`https://genmagic.co/api/mcp`), ComfyUI, Make, Zapier, and Remotion:
+
+- **Start free**: [$0.50 verified starter credit (no card)](https://genmagic.co/get-api-key?utm_source=github-agency-kit&utm_medium=readme&utm_campaign=commercial-dec30)
+- **Pay-as-you-go packs ($5 to $1,000, valid 12 months, instant PDF VAT invoice)**: [Buy credit pack](https://genmagic.co/pricing?utm_source=github-agency-kit&utm_medium=readme&utm_campaign=commercial-dec30) (Holiday & New Year Bonus through January 1: up to +20% extra credit on $25+ packs)
+- **Studio ($49/mo for $55 credit, or $490/yr annual) & Team/Agency ($149/mo for $167 credit, or $1,490/yr annual)**: unlocks up to **100 items per Batch API request**, isolated client brand kits, up to 25 free team seats, and unbranded client handover: [Agency workspace & plans](https://genmagic.co/agencies?utm_source=github-agency-kit&utm_medium=readme&utm_campaign=commercial-dec30)
+- **Zero-signup commercial templates**: [Open commercial templates](https://genmagic.co/commercial-templates?utm_source=github-agency-kit&utm_medium=readme&utm_campaign=commercial-dec30)
+
+## Quickstart (CLI)
+
+```bash
+# Node.js 18+ (zero dependencies)
+node scripts/agency-batch-runner.mjs --model meta/muse-video-2 --clips 20 --seconds 5 --resolution 720p
+
+# Python 3 (zero dependencies)
+python3 scripts/agency_batch_runner.py --model bytedance/seedance-2.6-flash --clips 16 --seconds 5 --resolution 720p
+```
+
+## License
+
+Code: MIT. Pricing dataset (`datasets/`): CC BY 4.0.
