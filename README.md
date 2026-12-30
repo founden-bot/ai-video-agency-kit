@@ -60,3 +60,15 @@ Code: MIT. Pricing dataset (`datasets/`): CC BY 4.0.
 - **Make (`15 modules`, live Dec 30)**: `Estimate cost` ($0), `Join video clips` ($0), `Create a batch`, and `Make a finished short` at [make.com/en/integrations/genmagic](https://www.make.com/en/integrations/genmagic)
 - **DEV.to Engineering Guide**: [How to Build a Spend-Capped AI Video Pipeline Across 43 Models](https://dev.to/genmagic/how-to-build-a-spend-capped-ai-video-pipeline-across-43-models-typescript-python-and-zapier-41dd)
 - **Medium Commercial Cost Guide**: [Why Creative Teams Are Dropping $500/Month AI Video Subscriptions for Pay-Per-Result Multi-Model Pipelines in 2027](https://medium.com/@hello_80876/why-creative-teams-are-dropping-500-month-ai-video-subscriptions-for-pay-per-result-multi-model-f00bc4caa1eb)
+
+## Multilingual Commercial Video Studios (DE / FR / ES / JP / KR)
+
+Launch interactive Q1 2027 commercial campaign cost estimation and direct local-currency Stripe checkout (EUR / JPY / KRW Adaptive Pricing, automatic VAT/tax-ID invoices, $50 to $1,000 multi-project packs, Studio & Team plans):
+
+| Language | Interactive Estimator | GenMagic Commercial Studio |
+| :--- | :--- | :--- |
+| **Deutsch (DE)** | [Estimator auf Deutsch](https://founden-bot.github.io/ai-video-agency-kit/?lang=de) | [KI-Werbevideo & E-Commerce-Studio](https://genmagic.co/de/werbevideo-studio?utm_source=github-agency-kit&utm_medium=readme-de&utm_campaign=multilingual-q1-2027) |
+| **Français (FR)** | [Calculateur en français](https://founden-bot.github.io/ai-video-agency-kit/?lang=fr) | [Studio Vidéo Commerciale & E-Commerce](https://genmagic.co/fr/studio-video-commerciale?utm_source=github-agency-kit&utm_medium=readme-fr&utm_campaign=multilingual-q1-2027) |
+| **Español (ES)** | [Calculadora en español](https://founden-bot.github.io/ai-video-agency-kit/?lang=es) | [Estudio de Video Comercial y E-Commerce](https://genmagic.co/es/estudio-video-comercial?utm_source=github-agency-kit&utm_medium=readme-es&utm_campaign=multilingual-q1-2027) |
+| **日本語 (JP)** | [日本語コスト計算機](https://founden-bot.github.io/ai-video-agency-kit/?lang=ja) | [商用AI動画・EC商品撮影スタジオ](https://genmagic.co/ja/commercial-video-studio?utm_source=github-agency-kit&utm_medium=readme-ja&utm_campaign=multilingual-q1-2027) |
+| **한국어 (KR)** | [한국어 비용 계산기](https://founden-bot.github.io/ai-video-agency-kit/?lang=ko) | [상업용 AI 영상·이커머스 스튜디오](https://genmagic.co/ko/commercial-video-studio?utm_source=github-agency-kit&utm_medium=readme-ko&utm_campaign=multilingual-q1-2027) |
