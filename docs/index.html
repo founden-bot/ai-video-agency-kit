@@ -239,14 +239,45 @@
       gap: 12px;
     }
     footer a { color: var(--primary); text-decoration: none; }
+  
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .lang-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .lang-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">Open-Source Commercial Production Workbench</span>
-      <h1>AI Video Agency &amp; API Campaign Cost Estimator</h1>
-      <p class="sub">
+      <div class="lang-bar" id="langBar" aria-label="Language">
+        <button class="lang-pill active" data-lang="en">English</button>
+        <button class="lang-pill" data-lang="de">Deutsch</button>
+        <button class="lang-pill" data-lang="fr">Français</button>
+        <button class="lang-pill" data-lang="es">Español</button>
+        <button class="lang-pill" data-lang="ja">日本語</button>
+        <button class="lang-pill" data-lang="ko">한국어</button>
+      </div>
+      <span class="eyebrow" id="i18nEyebrow">Open-Source Commercial Production Workbench</span>
+      <h1 id="i18nTitle">AI Video Agency &amp; API Campaign Cost Estimator</h1>
+      <p class="sub" id="i18nSub">
         Size real commercial video campaigns across 43 live AI video models (Seedance 2.6, Meta Muse Video 2, Kling 4.5, Veo 3.1, Wan 3.0, HappyWan, FLUX Video Upscale V2), compare one-time pay-per-result packs vs Studio &amp; Agency plans, and export a spend-capped Batch API payload.
       </p>
       <div class="live-pill" id="catalogStatus">Loading live catalog from genmagic.co/api/v1/models...</div>
@@ -578,6 +609,87 @@ console.log(await res.json());`;
 
     ["modelSelect", "clipCount", "clipSeconds", "resolutionSelect", "imageCount", "voiceMinutes", "musicTracks", "campaignPrompt"]
       .forEach((id) => document.getElementById(id).addEventListener("input", recalc));
+
+
+    const I18N = {
+      en: {
+        eyebrow: "Open-Source Commercial Production Workbench",
+        title: "AI Video Agency & API Campaign Cost Estimator",
+        sub: "Size real Q1 2027 commercial video campaigns across 43 live AI video models (Seedance 2.6, Meta Muse Video 2, Kling 4.5, Veo 3.1, Wan 3.0, HappyWan), compare multi-project credit packs ($50-$1,000) vs Studio & Team plans, and export a spend-capped Batch API payload.",
+        ctaPrimary: "Open Commercial Video Studio & Multi-Project Packs ($50-$1,000)",
+        ctaUrl: "https://genmagic.co/commercial-templates?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30",
+        ctaSecondary: "Compare Pay-As-You-Go Packs & Studio/Agency Plans",
+        ctaSecondaryUrl: "https://genmagic.co/pricing?utm_source=github-agency-kit&utm_medium=workbench&utm_campaign=commercial-dec30",
+      },
+      de: {
+        eyebrow: "Deutsch · Gewerblicher KI-Video-Kampagnenrechner",
+        title: "KI-Werbevideo & E-Commerce-Kampagnenrechner (43 Modelle)",
+        sub: "Berechnen Sie reale Q1-2027-Kampagnen für Shopify, Amazon, OTTO, Werbeagenturen und Filmemacher auf 43 Live-Videomodellen (Seedance 2.6, Muse Video 2, Veo 3.1, Wan 3.0) mit 50- bis 1.000-$-Paketen, USt-Rechnung und Zahlung in Euro.",
+        ctaPrimary: "KI-Werbevideo-Studio auf Deutsch öffnen (Pakete ab 50 $)",
+        ctaUrl: "https://genmagic.co/de/werbevideo-studio?utm_source=github-agency-kit&utm_medium=workbench-de&utm_campaign=multilingual-q1-2027",
+        ctaSecondary: "Alle deutschen Pay-as-you-go-Preise & Pläne",
+        ctaSecondaryUrl: "https://genmagic.co/de?utm_source=github-agency-kit&utm_medium=workbench-de&utm_campaign=multilingual-q1-2027",
+      },
+      fr: {
+        eyebrow: "Français · Calculateur de campagnes vidéo IA",
+        title: "Calculateur Studio Vidéo Commerciale & E-Commerce (43 modèles)",
+        sub: "Estimez vos campagnes Q1 2027 (shootings produit Shopify, agences pub, réalisateurs) sur 43 modèles vidéo en direct (Seedance 2.6, Muse Video 2, Veo 3.1, Wan 3.0), packs multi-projets de 50 $ à 1 000 $ et facturation TVA en euros.",
+        ctaPrimary: "Ouvrir le Studio Vidéo Commerciale en français (dès 50 $)",
+        ctaUrl: "https://genmagic.co/fr/studio-video-commerciale?utm_source=github-agency-kit&utm_medium=workbench-fr&utm_campaign=multilingual-q1-2027",
+        ctaSecondary: "Tarifs français à la demande et forfaits",
+        ctaSecondaryUrl: "https://genmagic.co/fr?utm_source=github-agency-kit&utm_medium=workbench-fr&utm_campaign=multilingual-q1-2027",
+      },
+      es: {
+        eyebrow: "Español · Calculadora comercial de video IA",
+        title: "Calculadora de Estudio de Video Comercial y E-Commerce (43 modelos)",
+        sub: "Calcula campañas Q1 2027 para tiendas Shopify/Amazon/MercadoLibre, agencias creativas y cineastas en 43 modelos en vivo (Seedance 2.6, Muse Video 2, Veo 3.1, Wan 3.0), packs multi-proyecto de $50 a $1,000 y factura fiscal automática.",
+        ctaPrimary: "Abrir Estudio de Video Comercial en español ($50-$1,000)",
+        ctaUrl: "https://genmagic.co/es/estudio-video-comercial?utm_source=github-agency-kit&utm_medium=workbench-es&utm_campaign=multilingual-q1-2027",
+        ctaSecondary: "Ver precios en español sin suscripción",
+        ctaSecondaryUrl: "https://genmagic.co/es?utm_source=github-agency-kit&utm_medium=workbench-es&utm_campaign=multilingual-q1-2027",
+      },
+      ja: {
+        eyebrow: "日本語 · 商用AI動画・EC案件コスト試算ツール",
+        title: "商用AI動画・EC商品撮影コスト計算機（43モデル対応）",
+        sub: "2027年Q1キャンペーン（Shopify・楽天・Amazon商品動画、広告制作スタジオ、映像クリエイター）の制作費を43動画モデル（Seedance 2.6・Muse Video 2・Veo 3.1・Wan 3.0）で即時試算。$50〜$1,000パック・日本円決済・インボイス対応。",
+        ctaPrimary: "日本語の商用AI動画スタジオを開く（$50〜$1,000パック）",
+        ctaUrl: "https://genmagic.co/ja/commercial-video-studio?utm_source=github-agency-kit&utm_medium=workbench-ja&utm_campaign=multilingual-q1-2027",
+        ctaSecondary: "日本語トップ・従量課金料金一覧",
+        ctaSecondaryUrl: "https://genmagic.co/ja?utm_source=github-agency-kit&utm_medium=workbench-ja&utm_campaign=multilingual-q1-2027",
+      },
+      ko: {
+        eyebrow: "한국어 · 상업용 AI 영상 캠페인 비용 계산기",
+        title: "상업용 AI 영상·이커머스 스튜디오 비용 계산기 (43개 모델)",
+        sub: "2027년 1분기 캠페인(쿠팡·스마트스토어·Shopify 상품 영상, 광고 스튜디오, 독립 영화 제작)의 예상 비용을 43개 실시간 모델(Seedance 2.6, Muse Video 2, Veo 3.1, Wan 3.0)로 계산하고 원화 결제·$50~$1,000 팩으로 즉시 시작하세요.",
+        ctaPrimary: "한국어 상업용 AI 영상 스튜디오 열기 ($50~$1,000 팩)",
+        ctaUrl: "https://genmagic.co/ko/commercial-video-studio?utm_source=github-agency-kit&utm_medium=workbench-ko&utm_campaign=multilingual-q1-2027",
+        ctaSecondary: "한국어 종량제 요금 및 플랜 보기",
+        ctaSecondaryUrl: "https://genmagic.co/ko?utm_source=github-agency-kit&utm_medium=workbench-ko&utm_campaign=multilingual-q1-2027",
+      }
+    };
+    function applyLang(lang) {
+      const code = I18N[lang] ? lang : "en";
+      const t = I18N[code];
+      document.documentElement.lang = code;
+      document.getElementById("i18nEyebrow").textContent = t.eyebrow;
+      document.getElementById("i18nTitle").textContent = t.title;
+      document.getElementById("i18nSub").textContent = t.sub;
+      const p = document.getElementById("ctaPricing");
+      const s = document.getElementById("ctaTemplates");
+      if (p) { p.textContent = t.ctaPrimary; p.href = t.ctaUrl; }
+      if (s) { s.textContent = t.ctaSecondary; s.href = t.ctaSecondaryUrl; }
+      document.querySelectorAll(".lang-pill").forEach((b) => b.classList.toggle("active", b.dataset.lang === code));
+      try {
+        const u = new URL(window.location.href);
+        if (code === "en") u.searchParams.delete("lang"); else u.searchParams.set("lang", code);
+        window.history.replaceState({}, "", u.toString());
+      } catch {}
+    }
+    document.querySelectorAll(".lang-pill").forEach((b) => {
+      b.addEventListener("click", () => applyLang(b.dataset.lang));
+    });
+    const initLang = new URLSearchParams(window.location.search).get("lang");
+    if (initLang && I18N[initLang]) applyLang(initLang);
 
     populateModels();
     fetch("https://genmagic.co/api/v1/models?category=video")
