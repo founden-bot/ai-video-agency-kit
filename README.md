@@ -99,3 +99,7 @@ Prefer generating ad variations, SKU product packs, video series, or HeyGen talk
 
 - **Migrating from fal.ai, Replicate, Runway, OpenAI, Kie.ai, or HeyGen:** [Interactive Before/After API Migration Hub](https://genmagic.co/migrate?utm_source=github&utm_medium=readme&utm_campaign=api_migration_2027) and runnable starter repo [founden-bot/genmagic-api-migration-kit](https://github.com/founden-bot/genmagic-api-migration-kit).
 - **TypeScript / Next.js & Python SDKs:** [Vercel AI SDK Provider (genmagic-ai-provider@0.3.1)](https://genmagic.co/vercel-ai-sdk?utm_source=github&utm_medium=readme&utm_campaign=api_migration_2027) and [Python SDK (genmagic==0.9.1) + 8 PyPI Agent Frameworks](https://genmagic.co/python-sdk?utm_source=github&utm_medium=readme&utm_campaign=api_migration_2027).
+
+### Live Assistant Hubs & Machine-Readable Pricing
+- [Claude & Claude Code](https://genmagic.co/claude) | [Gemini CLI & ADK](https://genmagic.co/gemini) | [Meta AI & Muse 2](https://genmagic.co/meta-ai) | [Perplexity MCP](https://genmagic.co/perplexity) | [Grok & xAI SDK](https://genmagic.co/grok) | [OpenCode](https://genmagic.co/opencode)
+- Live CC BY 4.0 pricing brief (<10 KB): [`/media-api-brief.json`](https://genmagic.co/media-api-brief.json) | [`/media-api-brief.md`](https://genmagic.co/media-api-brief.md)
