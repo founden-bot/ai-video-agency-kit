@@ -79,3 +79,12 @@ Launch interactive Q1 2027 commercial campaign cost estimation and direct local-
 | **Italiano (IT)** | [Calcolatore in Italiano](https://founden-bot.github.io/ai-video-agency-kit/?lang=it) | [Studio Video Commerciale ed E-Commerce](https://genmagic.co/it/studio-video-commerciale?utm_source=github-agency-kit&utm_medium=readme-it&utm_campaign=multilingual-q1-2027) |
 | **Polski (PL)** | [Kalkulator po polsku](https://founden-bot.github.io/ai-video-agency-kit/?lang=pl) | [Komercyjne Studio Wideo AI i E-Commerce](https://genmagic.co/pl/studio-wideo-komercyjne?utm_source=github-agency-kit&utm_medium=readme-pl&utm_campaign=multilingual-q1-2027) |
 | **繁體中文 (ZH-TW)** | [繁體中文成本計算機](https://founden-bot.github.io/ai-video-agency-kit/?lang=zh-tw) | [商用 AI 影片與電商工作室](https://genmagic.co/zh-tw/commercial-video-studio?utm_source=github-agency-kit&utm_medium=readme-zhtw&utm_campaign=multilingual-q1-2027) |
+
+## Run Inside Claude, Cursor, or Gemini CLI (No Local Server Required)
+
+Prefer generating ad variations, SKU product packs, video series, or HeyGen talking avatar batches directly from your AI assistant?
+
+- **Claude Desktop & Claude Code (1-click OAuth 2.1 MCP):** Connect `https://genmagic.co/api/mcp/connect` ([setup guide](https://genmagic.co/claude?utm_source=github&utm_medium=readme&utm_campaign=agency-kit-v124)) to unlock 33 live tools including `create_ad_variations`, `create_product_pack`, `create_video_series`, and `create_avatar_batch`.
+- **Focused MCP Endpoints:** Ads (`/api/mcp/ads`), Avatars (`/api/mcp/avatars`, [docs](https://genmagic.co/ai-avatar-mcp?utm_source=github&utm_medium=readme&utm_campaign=agency-kit-v124)), Shorts (`/api/mcp/shorts`), Images (`/api/mcp/images`), Music (`/api/mcp/music`).
+- **Google Gemini CLI & Google ADK:** `pip install google-adk-genmagic` ([Gemini setup guide](https://genmagic.co/gemini?utm_source=github&utm_medium=readme&utm_campaign=agency-kit-v124)) to call Veo 3.1, Lyria 4, Nano Banana, Seedance 2.6, and Kling 4.5 on one pay-per-result balance.
+- **Perplexity & Live Pricing Comparison:** [Live pay-per-result model pricing](https://genmagic.co/perplexity?utm_source=github&utm_medium=readme&utm_campaign=agency-kit-v124) (from $5 one-time packs, valid 12 months, zero monthly subscription).
