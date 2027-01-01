@@ -114,3 +114,4 @@ Prefer generating ad variations, SKU product packs, video series, or HeyGen talk
 
 - **Blender 4.2+ Extension (Camera Render to Video + VSE Batch):** [founden-bot/genmagic-blender](https://github.com/founden-bot/genmagic-blender) (GPL-3.0-or-later, 1-click Remote Extension Repository `https://raw.githubusercontent.com/founden-bot/genmagic-blender/main/index.json`)
 - **Shopify Catalog CSV to Spend-Capped Product Video Batch CLI:** [founden-bot/genmagic-api-migration-kit/tree/main/shopify-csv-batch](https://github.com/founden-bot/genmagic-api-migration-kit/tree/main/shopify-csv-batch)
+- **Agency Multi-Variant Ad Matrix CLI (4 Hooks x Multi-Model Spend-Capped Batch):** [ad-matrix/](ad-matrix/) (`node ad-matrix/ad-matrix-batch.mjs --dry-run`)
