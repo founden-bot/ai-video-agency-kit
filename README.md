@@ -56,7 +56,7 @@ Code: MIT. Pricing dataset (`datasets/`): CC BY 4.0.
 
 ## Automation Integrations
 
-- **MCP Server (`genmagic-mcp@1.2.2`, Official MCP Registry v1.2.3)**: `npx -y genmagic-mcp` (npm) or `uvx genmagic-mcp` (PyPI) for Claude Code, Cursor, Codex, and Gemini CLI with `$0` dry-run estimates, signed 1-click `$100` to `$1,000` `commercial_packs` in `check_balance`, Auto Top-Up monthly caps, and 25 free team seats ([genmagic.co/mcp](https://genmagic.co/mcp?utm_source=github-agency-kit&utm_medium=readme&utm_campaign=commercial-dec30))
+- **MCP Server (`genmagic-mcp@1.2.3`, Official MCP Registry v1.2.3)**: `npx -y genmagic-mcp` (npm) or `uvx genmagic-mcp` (PyPI) for Claude Code, Cursor, Codex, and Gemini CLI with `$0` dry-run estimates, signed 1-click `$100` to `$1,000` `commercial_packs` in `check_balance`, Auto Top-Up monthly caps, and 25 free team seats ([genmagic.co/mcp](https://genmagic.co/mcp?utm_source=github-agency-kit&utm_medium=readme&utm_campaign=commercial-dec30))
 
 - **Zapier (`v1.1.1`, live Dec 30)**: `Estimate Cost (Dry Run)` ($0), `Start Batch`, `Generate Finished Short`, and `Join Video Clips (Free)` at [zapier.com/apps/genmagic/integrations](https://zapier.com/apps/genmagic/integrations)
 - **Make (`15 modules`, live Dec 30)**: `Estimate cost` ($0), `Join video clips` ($0), `Create a batch`, and `Make a finished short` at [make.com/en/integrations/genmagic](https://www.make.com/en/integrations/genmagic)
