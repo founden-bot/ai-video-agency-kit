@@ -103,3 +103,9 @@ Prefer generating ad variations, SKU product packs, video series, or HeyGen talk
 ### Live Assistant Hubs & Machine-Readable Pricing
 - [Claude & Claude Code](https://genmagic.co/claude) | [Gemini CLI & ADK](https://genmagic.co/gemini) | [Meta AI & Muse 2](https://genmagic.co/meta-ai) | [Perplexity MCP](https://genmagic.co/perplexity) | [Grok & xAI SDK](https://genmagic.co/grok) | [OpenCode](https://genmagic.co/opencode)
 - Live CC BY 4.0 pricing brief (<10 KB): [`/media-api-brief.json`](https://genmagic.co/media-api-brief.json) | [`/media-api-brief.md`](https://genmagic.co/media-api-brief.md)
+
+## Video Studio & Post-Production Integrations (Jan 2027)
+
+- **[DaVinci Resolve Edit Script](davinci-resolve/README.md)** (`davinci-resolve/genmagic_resolve.py`): zero-dependency Python script that fetches live video models, runs `$0` upfront cost estimates (`POST /api/v1/estimate`), generates clips from exported stills, and drops finished MP4s directly into your active Resolve Media Pool and Timeline via `DaVinciResolveScript`.
+- **Make.com 2027 `$0` Cost Quote & Free Clip-Join Templates** ([genmagic-make-video-blueprints](https://github.com/founden-bot/genmagic-make-video-blueprints)): importable Make blueprints for upfront multi-clip batch quotes (`POST /api/v1/estimate`) and free MP4 stitching with audio mixing (`POST /api/v1/videos/join`).
+- **Verified AI Catalog & 6 Remote MCP Servers** (`https://genmagic.co/.well-known/ai-catalog.json`): machine-discoverable MCP Server Cards for `co.genmagic/genmagic-mcp`, `ads`, `avatars`, `shorts`, `images`, and `music`.
