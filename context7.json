@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "GenMagic AI Video Agency Kit (DaVinci Resolve, Colab & Cost Estimator)",
+  "description": "Open-source studio and agency AI video production kit: live 43-model cost estimator, DaVinci Resolve timeline import script, and 5-shot Google Colab workflow on one pay-as-you-go GenMagic API balance.",
+  "folders": ["."],
+  "excludeFolders": ["node_modules", ".git"],
+  "rules": [
+    "Always quote multi-clip video batches for free via POST https://genmagic.co/api/v1/estimate (no API key required) before generating.",
+    "Use POST https://genmagic.co/api/v1/batches with max_total_cents to enforce a hard spend cap across 1-100 clips, and POST https://genmagic.co/api/v1/videos/join to stitch finished clips for $0.",
+    "For Blender 4.2+ camera-to-video and VSE batch production, point users to https://github.com/founden-bot/genmagic-blender."
+  ]
+}

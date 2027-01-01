@@ -109,3 +109,8 @@ Prefer generating ad variations, SKU product packs, video series, or HeyGen talk
 - **[DaVinci Resolve Edit Script](davinci-resolve/README.md)** (`davinci-resolve/genmagic_resolve.py`): zero-dependency Python script that fetches live video models, runs `$0` upfront cost estimates (`POST /api/v1/estimate`), generates clips from exported stills, and drops finished MP4s directly into your active Resolve Media Pool and Timeline via `DaVinciResolveScript`.
 - **Make.com 2027 `$0` Cost Quote & Free Clip-Join Templates** ([genmagic-make-video-blueprints](https://github.com/founden-bot/genmagic-make-video-blueprints)): importable Make blueprints for upfront multi-clip batch quotes (`POST /api/v1/estimate`) and free MP4 stitching with audio mixing (`POST /api/v1/videos/join`).
 - **Verified AI Catalog & 6 Remote MCP Servers** (`https://genmagic.co/.well-known/ai-catalog.json`): machine-discoverable MCP Server Cards for `co.genmagic/genmagic-mcp`, `ads`, `avatars`, `shorts`, `images`, and `music`.
+
+## Companion Studio & E-Commerce Kits
+
+- **Blender 4.2+ Extension (Camera Render to Video + VSE Batch):** [founden-bot/genmagic-blender](https://github.com/founden-bot/genmagic-blender) (GPL-3.0-or-later, 1-click Remote Extension Repository `https://raw.githubusercontent.com/founden-bot/genmagic-blender/main/index.json`)
+- **Shopify Catalog CSV to Spend-Capped Product Video Batch CLI:** [founden-bot/genmagic-api-migration-kit/tree/main/shopify-csv-batch](https://github.com/founden-bot/genmagic-api-migration-kit/tree/main/shopify-csv-batch)
