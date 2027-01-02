@@ -6,6 +6,8 @@ Interactive cost estimator, runnable Google Colab batch pipeline, StackBlitz Typ
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)
 
+- **Live Pay-Per-Video Pricing Benchmark (Jan 2027, Veo 3.1 / Seedance 2.6 / Wan 3.0 / Kling 4.5, no monthly subscription):** https://founden-bot.github.io/ai-video-agency-kit/pay-per-video-pricing-2027.html
+
 ## What is inside
 
 1. **[Live Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)** (`docs/index.html`): fetches real-time per-second rates across all 43 video models (`meta/muse-video-2`, `bytedance/seedance-2.6-flash`, `bytedance/seedance-2.6-flash-edit`, `google/veo-3.1-lite`, `kwaivgi/kling-v4.5-preview`, `alibaba/wan-3.0`, `alibaba/happywan`, `black-forest-labs/flux-video-upscale`) directly from `https://genmagic.co/api/v1/models?category=video`, sizes e-commerce reels, UGC ad packs, multi-scene series, and 100-item SaaS batches, and generates copy-ready cURL, Python, and TypeScript payloads.
